@@ -1,0 +1,328 @@
+<div class="admin-shell">
+  <aside class="admin-sidebar" [class.sidebar-closed]="!sidebarOpen()">
+    <div class="brand-row">
+      <div class="brand-icon">♨</div>
+      @if (sidebarOpen()) {
+        <strong class="brand-text">Sabor & Arte</strong>
+      }
+    </div>
+
+    <nav class="side-nav" aria-label="Menu do painel administrativo">
+      @for (item of navItems; track item.id) {
+        <button
+          type="button"
+          class="side-link"
+          [class.active]="tab() === item.id"
+          (click)="setTab(item.id)"
+        >
+          <span class="side-indicator" aria-hidden="true"></span>
+          <span class="side-icon">{{ item.icon }}</span>
+          @if (sidebarOpen()) {
+            <span class="side-label">{{ item.label }}</span>
+          }
+        </button>
+      }
+    </nav>
+
+    <div class="side-bottom">
+      <button type="button" class="side-link muted" (click)="goHome()">
+        <span class="side-icon">›</span>
+        @if (sidebarOpen()) {
+          <span class="side-label">Ir ao site</span>
+        }
+      </button>
+
+      <button type="button" class="side-link muted danger-hover" (click)="logout()">
+        <span class="side-icon">↳</span>
+        @if (sidebarOpen()) {
+          <span class="side-label">Sair</span>
+        }
+      </button>
+    </div>
+
+    <button type="button" class="collapse-btn" (click)="toggleSidebar()" aria-label="Abrir ou fechar menu">
+      <span [class.rotated]="!sidebarOpen()">›</span>
+    </button>
+  </aside>
+
+  <section class="admin-main">
+    <header class="admin-topbar">
+      <label class="search-box" aria-label="Buscar no painel">
+        <span>⌕</span>
+        <input
+          type="search"
+          placeholder="Buscar..."
+          [value]="searchTerm()"
+          (input)="searchTerm.set($any($event.target).value)"
+        />
+      </label>
+
+      <div class="topbar-actions">
+        <button type="button" class="bell-btn" aria-label="Notificações">
+          ♢
+          <span></span>
+        </button>
+        <div class="user-mini">
+          <div class="avatar-mini">{{ user.name.slice(0, 2).toUpperCase() }}</div>
+          <div>
+            <strong>{{ user.name }}</strong>
+            <small>{{ user.email }}</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      @if (tab() === 'dashboard') {
+        <section class="panel-section fade-section">
+          <div class="section-head">
+            <div>
+              <h1>Olá, {{ user.name.split(' ')[0] }}! 👋</h1>
+              <p>Aqui está o resumo da sua conta hoje.</p>
+            </div>
+            <button type="button" class="primary-btn" (click)="publishRecipe()">+ Nova Receita</button>
+          </div>
+
+          <div class="stats-grid">
+            @for (stat of stats(); track stat.label; let i = $index) {
+              <article class="stat-card stagger" [style.animation-delay]="i * 0.08 + 's'">
+                <div class="stat-top">
+                  <span class="stat-icon" [style.background]="stat.bg" [style.color]="stat.color">{{ stat.icon }}</span>
+                  <small class="trend-icon">⌁</small>
+                </div>
+                <strong>{{ stat.value }}</strong>
+                <p>{{ stat.label }}</p>
+                <small [style.color]="stat.color">{{ stat.trend }}</small>
+              </article>
+            }
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="white-card recent-card">
+              <div class="card-head">
+                <h2>Receitas Recentes</h2>
+                <button type="button" (click)="setTab('recipes')">Ver todas</button>
+              </div>
+
+              <div class="recent-list">
+                @for (recipe of localRecipes().slice(0, 3); track recipe.id; let i = $index) {
+                  <button type="button" class="recent-item stagger" [style.animation-delay]="i * 0.07 + 's'" (click)="openRecipe(recipe)">
+                    <img [src]="recipe.image" [alt]="recipe.name" />
+                    <span class="recent-info">
+                      <strong>{{ recipe.name }}</strong>
+                      <small><b>{{ recipe.category }}</b> <span>◷ {{ recipe.prepTime }}min</span></small>
+                    </span>
+                    <span class="recent-metrics">
+                      <small>◉ {{ recipe.views }}</small>
+                      <small>♡ {{ recipe.likes }}</small>
+                    </span>
+                    <span class="chevron">›</span>
+                  </button>
+                }
+              </div>
+            </article>
+
+            <article class="white-card activity-card">
+              <h2>Atividade Recente</h2>
+              <div class="activity-list">
+                @for (item of activity; track item.text; let i = $index) {
+                  <div class="activity-item stagger" [style.animation-delay]="i * 0.07 + 's'">
+                    <span class="activity-icon" [style.background]="item.color + '15'" [style.color]="item.color">{{ item.icon }}</span>
+                    <div>
+                      <p>{{ item.text }}</p>
+                      <small>{{ item.time }}</small>
+                    </div>
+                  </div>
+                }
+              </div>
+            </article>
+          </div>
+
+          <article class="hot-banner">
+            <div class="banner-glow"></div>
+            <span class="flame">♨</span>
+            <div>
+              <strong>Sua receita está em alta!</strong>
+              <p>{{ localRecipes()[0]?.name }} recebeu 45 visualizações nas últimas 24h.</p>
+            </div>
+            <button type="button" (click)="localRecipes()[0] && openRecipe(localRecipes()[0])">Ver receita</button>
+          </article>
+        </section>
+      }
+
+      @if (tab() === 'recipes') {
+        <section class="panel-section fade-section">
+          <div class="section-head">
+            <div>
+              <h1>Minhas Receitas</h1>
+              <p>{{ localRecipes().length }} receitas publicadas</p>
+            </div>
+            <button type="button" class="primary-btn" (click)="publishRecipe()">+ Nova Receita</button>
+          </div>
+
+          @if (filteredRecipes().length === 0) {
+            <article class="empty-state white-card">
+              <div class="empty-icon">♨</div>
+              <strong>Nenhuma receita encontrada</strong>
+              <p>Teste outro termo de busca ou publique uma nova receita.</p>
+              <button type="button" class="primary-btn" (click)="publishRecipe()">Publicar Receita</button>
+            </article>
+          } @else {
+            <div class="recipes-grid-admin">
+              @for (recipe of filteredRecipes(); track recipe.id; let i = $index) {
+                <article class="admin-recipe-card stagger" [style.animation-delay]="i * 0.07 + 's'">
+                  <div class="recipe-image-wrap">
+                    <img [src]="recipe.image" [alt]="recipe.name" />
+                    <div class="image-shade"></div>
+                    <span class="category-badge">{{ recipe.category }}</span>
+                    <div class="card-actions">
+                      <button type="button" aria-label="Ver receita" (click)="openRecipe(recipe)">◉</button>
+                      <button type="button" aria-label="Editar receita">✎</button>
+                      <button type="button" aria-label="Excluir receita" (click)="askDelete(recipe.id)">🗑</button>
+                    </div>
+                  </div>
+                  <div class="recipe-card-body">
+                    <strong>{{ recipe.name }}</strong>
+                    <div class="recipe-row">
+                      <span>◷ {{ recipe.prepTime }}min</span>
+                      <b [class]="difficultyClass(recipe.difficulty)">{{ recipe.difficulty }}</b>
+                    </div>
+                    <div class="recipe-stats-row">
+                      <span>◉ {{ recipe.views }}</span>
+                      <span>♡ {{ recipe.likes }}</span>
+                      <span>☆ {{ recipe.rating }}</span>
+                    </div>
+                  </div>
+                </article>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      @if (tab() === 'profile') {
+        <section class="panel-section fade-section">
+          <h1 class="single-title">Meu Perfil</h1>
+
+          <div class="profile-grid">
+            <article class="white-card profile-card">
+              <div class="profile-avatar">{{ user.name.slice(0, 2).toUpperCase() }}</div>
+              <h2>{{ user.name }}</h2>
+              <p>{{ user.email }}</p>
+              <span class="chef-badge">🏆 Chef Estrela</span>
+
+              <div class="profile-numbers">
+                <div><strong>{{ localRecipes().length }}</strong><small>Receitas</small></div>
+                <div><strong>84</strong><small>Curtidas</small></div>
+                <div><strong>4.8</strong><small>Avaliação</small></div>
+              </div>
+
+              <button type="button" class="outline-btn">Editar Foto</button>
+            </article>
+
+            <article class="white-card profile-form">
+              <h2>Informações Pessoais</h2>
+              <label>
+                <span>Nome completo</span>
+                <input type="text" [value]="user.name" />
+              </label>
+              <label>
+                <span>E-mail</span>
+                <input type="email" [value]="user.email" />
+              </label>
+              <label>
+                <span>Telefone</span>
+                <input type="tel" value="(11) 99999-0000" />
+              </label>
+              <label>
+                <span>Cidade</span>
+                <input type="text" value="Petrópolis, RJ" />
+              </label>
+              <label>
+                <span>Bio</span>
+                <textarea rows="3">Apaixonado pela culinária brasileira e por receitas caseiras bem explicadas.</textarea>
+              </label>
+              <button type="button" class="primary-btn">Salvar Alterações</button>
+            </article>
+          </div>
+        </section>
+      }
+
+      @if (tab() === 'settings') {
+        <section class="panel-section fade-section settings-section">
+          <h1 class="single-title">Configurações</h1>
+
+          @for (section of settingsSections; track section.section) {
+            <article class="white-card settings-card">
+              <h2>{{ section.section }}</h2>
+              @for (item of section.items; track item.label) {
+                <div class="toggle-row">
+                  <div>
+                    <strong>{{ item.label }}</strong>
+                    <p>{{ item.desc }}</p>
+                  </div>
+                  <button type="button" class="toggle" [class.on]="item.on" (click)="toggleSetting(item)" aria-label="Ativar ou desativar configuração">
+                    <span></span>
+                  </button>
+                </div>
+              }
+            </article>
+          }
+
+          <article class="white-card danger-zone">
+            <h2>Zona de Perigo</h2>
+            <div>
+              <span>
+                <strong>Excluir minha conta</strong>
+                <p>Esta ação é irreversível e apagará todos os seus dados.</p>
+              </span>
+              <button type="button">Excluir conta</button>
+            </div>
+          </article>
+        </section>
+      }
+    </main>
+  </section>
+
+  @if (deleteId() !== null) {
+    <div class="modal-layer">
+      <button type="button" class="modal-backdrop" aria-label="Fechar confirmação" (click)="cancelDelete()"></button>
+      <article class="confirm-modal">
+        <button type="button" class="modal-close" (click)="cancelDelete()">×</button>
+        <div class="delete-icon">🗑</div>
+        <h3>Excluir receita?</h3>
+        <p>Esta ação não pode ser desfeita.</p>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" (click)="cancelDelete()">Cancelar</button>
+          <button type="button" class="delete-btn" (click)="confirmDelete()">Excluir</button>
+        </div>
+      </article>
+    </div>
+  }
+
+  @if (selectedRecipe(); as recipe) {
+    <div class="modal-layer">
+      <button type="button" class="modal-backdrop" aria-label="Fechar receita" (click)="closeRecipe()"></button>
+      <article class="recipe-modal-admin">
+        <button type="button" class="modal-close" (click)="closeRecipe()">×</button>
+        <img [src]="recipe.image" [alt]="recipe.name" />
+        <div class="recipe-modal-body">
+          <span class="category-pill">{{ recipe.category }}</span>
+          <h3>{{ recipe.name }}</h3>
+          <p>{{ recipe.description }}</p>
+          <div class="modal-info-row">
+            <span>◷ {{ recipe.prepTime }}min</span>
+            <span>☆ {{ recipe.rating }}</span>
+            <span>{{ recipe.difficulty }}</span>
+          </div>
+          <h4>Ingredientes principais</h4>
+          <ul>
+            @for (ingredient of recipe.ingredients; track ingredient) {
+              <li>{{ ingredient }}</li>
+            }
+          </ul>
+        </div>
+      </article>
+    </div>
+  }
+</div>

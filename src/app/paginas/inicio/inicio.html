@@ -1,0 +1,75 @@
+<main class="home-page">
+  <section class="hero-home">
+    <div class="hero-decor hero-decor-1"></div>
+    <div class="hero-decor hero-decor-2"></div>
+    <div class="hero-decor hero-decor-3"></div>
+
+    <div class="hero-conteudo animar-subir">
+      <span class="eyebrow">🍳 Sabor & Arte</span>
+      <h1 class="hero-titulo">
+        Onde Sabor Encontra<br />
+        <span>Arte na Cozinha</span>
+      </h1>
+      <p class="hero-subtitulo">
+        Descubra receitas deliciosas, pesquise por ingredientes e encontre ideias práticas para cozinhar melhor no dia a dia.
+      </p>
+
+      <div class="hero-acoes">
+        <a routerLink="/receitas" class="btn-primario hero-btn">Explorar receitas</a>
+        <a routerLink="/cadastro" class="btn-secundario">Criar conta</a>
+      </div>
+
+      <div class="hero-metricas" aria-label="Resumo do site">
+        <div>
+          <strong>9+</strong>
+          <span>Receitas</span>
+        </div>
+        <div>
+          <strong>7</strong>
+          <span>Categorias</span>
+        </div>
+        <div>
+          <strong>30min</strong>
+          <span>Tempo médio</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual animar-subir delay-2">
+      <div class="hero-prato-card">
+        <img
+          src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=900&q=80"
+          alt="Prato colorido com ingredientes frescos"
+        />
+        <div class="hero-card-flutuante card-topo">
+          <span>🔥</span>
+          <div>
+            <strong>Receita em destaque</strong>
+            <small>Salada mediterrânea</small>
+          </div>
+        </div>
+        <div class="hero-card-flutuante card-baixo">
+          <span>⏱️</span>
+          <div>
+            <strong>15 min</strong>
+            <small>Fácil de preparar</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-categorias container animar-fade">
+    <div class="section-heading">
+      <span>Escolha por vontade</span>
+      <h2>Categorias para começar</h2>
+    </div>
+
+    <div class="categorias-grid">
+      <a routerLink="/receitas" class="categoria-card"><span>🍰</span><strong>Sobremesas</strong><small>Doces e cremosas</small></a>
+      <a routerLink="/receitas" class="categoria-card"><span>🍝</span><strong>Massas</strong><small>Clássicas e práticas</small></a>
+      <a routerLink="/receitas" class="categoria-card"><span>🥗</span><strong>Saladas</strong><small>Leves e frescas</small></a>
+      <a routerLink="/receitas" class="categoria-card"><span>🍲</span><strong>Sopas</strong><small>Conforto no prato</small></a>
+    </div>
+  </section>
+</main>
