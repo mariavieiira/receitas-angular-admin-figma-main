@@ -13,11 +13,11 @@ export class ReceitaServices {
   getAll(): Observable<receitaModel[]> {
     return this.http.get<receitaModel[]>(`${this.apiUrl}/receitas`);
   }
-    create(formData: FormData): Observable<any> {
-    return this.http.post(this.apiUrl + "/receitas", formData)
+    create(body: object): Observable<any> {
+    return this.http.post(this.apiUrl + "/receitas", body)
   }
-    update(formData: FormData, id: any): Observable<any> {
-    return this.http.put(this.apiUrl + "/receitas/" + id, formData)
+  update(body: object, id: any): Observable<any> {
+    return this.http.put(this.apiUrl + "/receitas/" + id, body)
   }
     delete(id: any): Observable<any> {
     return this.http.delete(this.apiUrl + "/receitas/" + id)

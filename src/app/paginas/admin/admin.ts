@@ -192,7 +192,7 @@ export class AdminPanel {
   }
 
   protected publishRecipe(): void {
-    this.router.navigateByUrl('/receitas');
+    this.router.navigateByUrl('/admin/create');
   }
 
   protected logout(): void {

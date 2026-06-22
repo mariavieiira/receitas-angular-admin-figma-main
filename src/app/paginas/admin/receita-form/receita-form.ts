@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ReceitaServices } from '../../../core/services/receita-services';
 
 @Component({
   selector: 'app-receita-form',
-  imports: [],
+  imports: [ReactiveFormsModule],
   templateUrl: './receita-form.html',
   styleUrl: './receita-form.css',
 })
@@ -26,7 +26,7 @@ export class ReceitaForm {
     this.selectedFile = input.files?.[0] ?? null
   }
 
-  onSumit(): void {
+  onSubmit(): void {
     const formData = new FormData();
     const values = this.receitaForm.value;
 

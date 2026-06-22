@@ -6,7 +6,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   if (token) {
     req = req.clone({
       setHeaders: {
-        Authorization: "Bearere " + token
+        Authorization: "Bearer " + token
       }
     })
   }

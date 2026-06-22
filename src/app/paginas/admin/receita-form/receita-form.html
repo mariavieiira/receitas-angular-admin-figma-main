@@ -1,1 +1,47 @@
-<p>receita-form works!</p>
+<div class="form-wrapper">
+  <div class="section-head">
+    <h1>Nova Receita</h1>
+    <p>Preencha os campos abaixo para publicar uma nova receita.</p>
+  </div>
+
+  <form class="white-card" [formGroup]="receitaForm" (ngSubmit)="onSubmit()">
+
+    <div class="field-wrapper">
+      <label for="titulo">Título</label>
+      <input type="text" id="titulo" formControlName="titulo" placeholder="Ex: Bolo de Chocolate Fudge">
+    </div>
+
+    <div class="field-wrapper">
+      <label for="categoria">Categoria</label>
+      <input type="text" id="categoria" formControlName="categoria" placeholder="Ex: Bolo, Massa, Salada...">
+    </div>
+
+    <div class="field-wrapper">
+      <label for="ingredientes_principais">Ingredientes Principais</label>
+      <input type="text" id="ingredientes_principais" formControlName="ingredientes_principais" placeholder="Ex: farinha, ovos, chocolate">
+    </div>
+
+    <div class="field-wrapper">
+      <label for="tempo_preparo">Tempo de Preparo</label>
+      <input type="text" id="tempo_preparo" formControlName="tempo_preparo" placeholder="Ex: 30 minutos">
+    </div>
+
+    <div class="field-wrapper">
+      <label for="dificuldade">Dificuldade</label>
+      <select id="dificuldade" formControlName="dificuldade">
+        <option value="">Selecione</option>
+        <option value="Fácil">Fácil</option>
+        <option value="Média">Média</option>
+        <option value="Difícil">Difícil</option>
+      </select>
+    </div>
+
+    <div class="field-wrapper">
+      <label for="imagem_url">URL da Imagem</label>
+      <input type="text" id="imagem_url" formControlName="imagem_url" placeholder="https://...">
+    </div>
+
+    <button type="submit" class="primary-btn">Salvar Receita</button>
+
+  </form>
+</div>
